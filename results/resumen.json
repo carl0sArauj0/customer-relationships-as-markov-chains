@@ -1,0 +1,77 @@
+{
+  "paper": {
+    "referencia": "Pfeifer & Carraway (2000), Journal of Interactive Marketing 14(2), 43-55",
+    "ejemplo_jane_doe": {
+      "d": 0.2,
+      "nc": 40.0,
+      "m": 4.0,
+      "ltv_infinito_r1": 52.319609438567944,
+      "ltv_horizonte_4_r1": 50.114969135802475,
+      "ltv_politica_corte_3_r1": 53.149425287356316
+    },
+    "validacion": {
+      "error_abs_maximo": 0.12057450615536425,
+      "error_relativo_maximo_pct": 0.1580508703150404,
+      "nota": "Diferencias atribuibles al redondeo de la tabla de probabilidades a tres decimales."
+    }
+  },
+  "catalogo": {
+    "parametros": {
+      "nc": 60.0,
+      "d": 0.03,
+      "recencia_max": 24,
+      "frecuencia_max": 5
+    },
+    "m1": {
+      "ltv_actual": 89.38276820844735,
+      "ltv_optimo": 89.38757450615536,
+      "politica_optima": [
+        23,
+        24,
+        24,
+        24,
+        24
+      ]
+    },
+    "m2": {
+      "ltv_actual": 69.57979793960786,
+      "ltv_optimo": 74.5955451970494,
+      "ganancia": 5.0157472574415465,
+      "ganancia_pct": 7.2086257878975015,
+      "politica_optima": [
+        9,
+        12,
+        15,
+        16,
+        17
+      ],
+      "vida_activa_esperada": 13.734140518983894
+    },
+    "mejor_politica_comparada": {
+      "politica": "Óptima (9, 12, 15, 16, 17)",
+      "ltv": 74.5955451970494
+    },
+    "barrido_costo": {
+      "costo_min": 0.5,
+      "costo_max": 4.0,
+      "ltv_optimo_min": 63.60983161699435,
+      "ltv_optimo_max": 99.28425334286707
+    },
+    "sensibilidad": {
+      "ltv_optimo_min": 62.49559978530591,
+      "ltv_optimo_max": 110.14751194404025
+    }
+  },
+  "montecarlo": {
+    "n_clientes": 20000,
+    "semilla": 2026,
+    "ltv_medio": 74.87989863358392,
+    "ltv_mediano": 44.19592496757038,
+    "ltv_p05": 44.19592496757038,
+    "ltv_p95": 189.89906954728926,
+    "ltv_analitico": 74.5955451970494,
+    "z_ltv": 0.7538772253658129,
+    "compras_medias": 1.7643,
+    "vida_activa_media": 13.78775
+  }
+}
