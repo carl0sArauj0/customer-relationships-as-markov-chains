@@ -91,7 +91,7 @@ def _format_currency_axis(ax: plt.Axes, axis: str = "y") -> None:
         ax.xaxis.set_major_formatter(formatter)
 
 
-def _subtitle(ax: plt.Axes, text: str, y: float = 1.015) -> None:
+def _subtitle(ax: plt.Axes, text: str, y: float = 1.004) -> None:
     ax.text(
         0.0,
         y,
@@ -99,7 +99,7 @@ def _subtitle(ax: plt.Axes, text: str, y: float = 1.015) -> None:
         transform=ax.transAxes,
         ha="left",
         va="bottom",
-        fontsize=9,
+        fontsize=8.5,
         color=GRAY,
     )
 
@@ -148,11 +148,16 @@ def plot_jane_doe(reproduction: dict[str, Any]) -> dict[str, Path]:
 
     ax.set_xlabel("Horizonte T (periodos)")
     ax.set_ylabel("Valor presente esperado (USD)")
-    ax.set_title("Convergencia del valor presente al horizonte infinito")
+    ax.set_title("Convergencia del valor presente al horizonte infinito", pad=24)
     _subtitle(ax, "Jane Doe · d = 0.20, NC = $40, M = $4 · líneas punteadas: horizonte infinito")
     ax.set_xlim(0, 10)
     _format_currency_axis(ax)
-    ax.legend(title="Recencia inicial", ncol=4, loc="upper left")
+    ax.legend(
+        title="Recencia inicial",
+        ncol=4,
+        loc="upper center",
+        bbox_to_anchor=(0.5, -0.18),
+    )
     return save_figure(fig, "f01_convergencia_jane_doe")
 
 
@@ -176,7 +181,7 @@ def plot_value_heatmap(policies: dict[str, Any]) -> dict[str, Path]:
     )
     ax.set_xlabel("Frecuencia")
     ax.set_ylabel("Recencia")
-    ax.set_title("Valor esperado por estado bajo la política actual")
+    ax.set_title("Valor esperado por estado bajo la política actual", pad=24)
     _subtitle(ax, "M = $2, NC = $60, d = 3% · la línea marca el último estado que contacta la política óptima")
     ax.plot(
         np.arange(5) + 0.5,
@@ -226,8 +231,10 @@ def plot_policy_iteration(policies: dict[str, Any]) -> dict[str, Path]:
             )
     ax.set_xlabel("Iteración")
     ax.set_ylabel("LTV de la política evaluada (USD)")
-    ax.set_title("Mejora iterativa del valor")
+    ax.set_title("Mejora iterativa del valor", pad=24)
     _subtitle(ax, "Cada punto evalúa una política de cortes; el último es el óptimo")
+    ax.set_ylim(trace["ltv"].min() - 4.0, trace["ltv"].max() + 5.0)
+    ax.set_xticks(np.arange(0, int(trace["iteracion"].max()) + 1))
     _format_currency_axis(ax)
     ax.legend(loc="lower right")
 
@@ -252,10 +259,11 @@ def plot_policy_iteration(policies: dict[str, Any]) -> dict[str, Path]:
         )
     ax.set_xlabel("Iteración")
     ax.set_ylabel("Corte de recencia")
-    ax.set_title("Evolución de los cortes (M = $2)")
+    ax.set_title("Evolución de los cortes (M = $2)", pad=24)
     _subtitle(ax, "El corte indica la última recencia que se contacta para cada frecuencia")
     ax.set_ylim(0, 25)
-    ax.legend(ncol=5, loc="lower left")
+    ax.set_xticks(np.arange(0, int(trace["iteracion"].max()) + 1))
+    ax.legend(ncol=5, loc="upper right")
     return save_figure(fig, "f03_iteracion_politicas")
 
 
@@ -302,7 +310,9 @@ def plot_cost_sweep(policies: dict[str, Any]) -> dict[str, Path]:
     )
     ax.set_xlabel("Costo de marketing por periodo M (USD)")
     ax.set_ylabel("LTV esperado (USD)")
-    ax.set_title("El costo de contacto cambia el valor del cliente")
+    ax.set_xticks([0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0])
+    ax.set_xlim(0.35, 4.15)
+    ax.set_title("El costo de contacto cambia el valor del cliente", pad=24)
     _subtitle(ax, "NC = $60, d = 3%")
     _format_currency_axis(ax)
     ax.legend(loc="upper right")
@@ -322,10 +332,12 @@ def plot_cost_sweep(policies: dict[str, Any]) -> dict[str, Path]:
     ax.axvline(2.0, color=CORAL, linestyle=":", linewidth=1.2)
     ax.set_xlabel("Costo de marketing por periodo M (USD)")
     ax.set_ylabel("Corte óptimo de recencia")
-    ax.set_title("Política óptima según el costo")
+    ax.set_xticks([0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0])
+    ax.set_xlim(0.35, 4.15)
+    ax.set_title("Política óptima según el costo", pad=24)
     _subtitle(ax, "A mayor costo, la empresa debe cortar antes a los clientes")
     ax.set_ylim(0, 25)
-    ax.legend(ncol=5, loc="lower left")
+    ax.legend(ncol=5, loc="upper right")
     return save_figure(fig, "f04_ltv_vs_costo")
 
 
@@ -353,7 +365,7 @@ def plot_policy_comparison(policies: dict[str, Any]) -> dict[str, Path]:
         )
     ax.set_xlabel("LTV esperado (USD)")
     ax.set_ylabel("")
-    ax.set_title("Comparación de políticas de contacto (M = $2)")
+    ax.set_title("Comparación de políticas de contacto (M = $2)", pad=24)
     _subtitle(ax, "La política óptima supera a la actual y a las heurísticas de corte uniforme")
     ax.set_xlim(0, data["ltv"].max() * 1.14)
     _format_currency_axis(ax, axis="x")
@@ -398,7 +410,7 @@ def plot_monte_carlo(montecarlo: dict[str, Any]) -> dict[str, Path]:
     )
     ax.set_xlabel("Valor presente por cliente (USD)")
     ax.set_ylabel("Densidad")
-    ax.set_title("Distribución del valor de vida por cliente")
+    ax.set_title("Distribución del valor de vida por cliente", pad=24)
     _subtitle(
         ax,
         f"{sim.n_customers:,} clientes simulados · política óptima M = $2 · semilla {sim.seed}",
@@ -424,10 +436,10 @@ def plot_cohort_curves(montecarlo: dict[str, Any]) -> dict[str, Path]:
         )
     ax.set_xlabel("Periodo")
     ax.set_ylabel("Probabilidad de seguir activo")
-    ax.set_title("Supervivencia de la cohorte")
+    ax.set_title("Supervivencia de la cohorte", pad=24)
     _subtitle(ax, "Probabilidad de que el cliente siga siendo contactado al inicio del periodo")
     ax.set_ylim(0, 1.02)
-    ax.legend(loc="upper right")
+    ax.legend(loc="lower left")
 
     ax = axes[1]
     for label, sub in curves.groupby("politica", sort=False):
@@ -441,9 +453,9 @@ def plot_cohort_curves(montecarlo: dict[str, Any]) -> dict[str, Path]:
         )
     ax.set_xlabel("Periodo")
     ax.set_ylabel("Compras esperadas por cliente")
-    ax.set_title("Compras esperadas en cada periodo")
+    ax.set_title("Compras esperadas en cada periodo", pad=24)
     _subtitle(ax, "La política óptima concentra el esfuerzo en los clientes con mayor valor")
-    ax.legend(loc="upper right")
+    ax.legend(loc="lower left")
     return save_figure(fig, "f07_supervivencia_compras")
 
 
@@ -472,7 +484,7 @@ def plot_trajectories(montecarlo: dict[str, Any]) -> dict[str, Path]:
 
     axes[0].set_xlabel("Periodo")
     axes[0].set_ylabel("Recencia")
-    axes[0].set_title("Trayectorias de recencia")
+    axes[0].set_title("Trayectorias de recencia", pad=24)
     _subtitle(axes[0], "Cada línea es un cliente; al comprar, la recencia vuelve a 1")
     axes[0].set_ylim(0.5, 25.5)
     axes[0].set_yticks([1, 5, 10, 15, 20, 25])
@@ -480,7 +492,7 @@ def plot_trajectories(montecarlo: dict[str, Any]) -> dict[str, Path]:
 
     axes[1].set_xlabel("Periodo")
     axes[1].set_ylabel("Frecuencia")
-    axes[1].set_title("Trayectorias de frecuencia")
+    axes[1].set_title("Trayectorias de frecuencia", pad=24)
     _subtitle(axes[1], "La frecuencia aumenta con cada compra y se satura en 5")
     axes[1].set_ylim(0.5, 5.5)
     axes[1].set_yticks([1, 2, 3, 4, 5])
@@ -518,7 +530,7 @@ def plot_sensitivity(policies: dict[str, Any]) -> dict[str, Path]:
     )
     ax.set_xlabel("Tasa de descuento por periodo d")
     ax.set_ylabel("Costo de marketing por periodo M (USD)")
-    ax.set_title("LTV óptimo según costo y tasa de descuento")
+    ax.set_title("LTV óptimo según costo y tasa de descuento", pad=24)
     _subtitle(ax, "NC = $60; cada celda resume una optimización completa de la política")
     fig.colorbar(mesh, ax=ax, label="LTV óptimo (USD)", shrink=0.9)
     return save_figure(fig, "f09_sensibilidad_costo_descuento")
@@ -548,7 +560,8 @@ def plot_repurchase(policies: dict[str, Any]) -> dict[str, Path]:
     ax.axvline(1.0, color=CORAL, linestyle=":", linewidth=1.2)
     ax.set_xlabel("Multiplicador de las probabilidades de recompra")
     ax.set_ylabel("LTV esperado (USD)")
-    ax.set_title("El valor de retener mejor a los clientes")
+    ax.set_xticks([0.8, 0.9, 1.0, 1.1, 1.2])
+    ax.set_title("El valor de retener mejor a los clientes", pad=24)
     _subtitle(ax, "M = $2, NC = $60, d = 3%")
     _format_currency_axis(ax)
     ax.legend(loc="upper left")
@@ -570,7 +583,7 @@ def plot_repurchase(policies: dict[str, Any]) -> dict[str, Path]:
     ax.axhline(0, color="#9CA3AF", linewidth=0.8)
     ax.set_xlabel("Multiplicador")
     ax.set_ylabel("Cambio del LTV óptimo vs. base")
-    ax.set_title("Sensibilidad a las probabilidades de recompra")
+    ax.set_title("Sensibilidad a las probabilidades de recompra", pad=24)
     _subtitle(ax, "Una mejora de 10% en la recompra puede valer varios dólares por cliente")
     return save_figure(fig, "f10_probabilidades_recompra")
 
