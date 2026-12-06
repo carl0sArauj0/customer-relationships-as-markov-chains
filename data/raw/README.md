@@ -18,4 +18,4 @@ La tabla del paper está publicada con tres decimales. Esa precisión es suficie
 
 ### Cómo usar datos propios
 
-Basta con reemplazar este CSV por otro con la misma estructura (24 filas × 5 columnas de probabilidades, o ajustar `recency_max` y `frequency_max` en `CatalogModel`). Las probabilidades deben estar en \([0,1]\). El resto del pipeline (LTV, optimización de políticas, simulación y figuras) se ejecuta sin cambios.
+Basta con reemplazar este CSV por otro con la misma estructura (24 filas × 5 columnas de probabilidades). Las probabilidades deben estar en \([0,1]\). Para una estructura distinta hay que ajustar también `load_probabilities`, `CatalogModel` y los nombres de columnas usados por los experimentos.

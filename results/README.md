@@ -151,7 +151,7 @@ Se evaluaron 13 costos y 7 tasas de descuento (91 combinaciones). El LTV óptimo
 
 **Figura 9.** LTV óptimo en función del costo de marketing y la tasa de descuento. La estrella marca el caso del paper (\(M=\$2\), \(d=3\%\)). Datos: [`tables/t08_sensibilidad_costo_descuento.csv`](tables/t08_sensibilidad_costo_descuento.csv).
 
-Abrir la superficie 3D interactiva: [`figures/f11_superficie_ltv.html`](figures/f11_superficie_ltv.html).
+Abrir la superficie 3D interactiva: [`figures/f11_superficie_ltv.html`](figures/f11_superficie_ltv.html). El archivo carga Plotly desde un CDN, por lo que requiere conexión a internet; la versión estática equivalente es la Figura 9.
 
 ### Probabilidades de recompra
 
