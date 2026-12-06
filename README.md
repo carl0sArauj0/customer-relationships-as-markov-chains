@@ -35,17 +35,17 @@ El modelo representa la relación como una cadena de Markov con estados $(r,f)$,
 
 El ejemplo de Jane Doe se reproduce con error menor a \$0.001. En el caso del catálogo, el error absoluto máximo es **\$0.121 (0.16 %)**, atribuible al redondeo de la tabla de probabilidades publicada a tres decimales. La política óptima coincide con la del paper.
 
-| Caso | Paper | Calculado |
+| Caso | Paper (USD) | Calculado (USD) |
 |---|---:|---:|
-| Jane Doe, $T=4$, $r=1$ | 50.115 | 50.115 |
-| Jane Doe, $T=\infty$, $r=1$ | 52.320 | 52.320 |
-| Catálogo, $M=\$1$, política actual | 89.264 | 89.383 |
-| Catálogo, $M=\$2$, política actual | 69.470 | 69.580 |
-| Catálogo, $M=\$2$, política óptima $(9,12,15,16,17)$ | 74.523 | 74.596 |
+| Jane Doe, T=4, r=1 | 50.115 | 50.115 |
+| Jane Doe, T = ∞, r=1 | 52.320 | 52.320 |
+| Catálogo, M = 1 USD, política actual | 89.264 | 89.383 |
+| Catálogo, M = 2 USD, política actual | 69.470 | 69.580 |
+| Catálogo, M = 2 USD, política óptima (9,12,15,16,17) | 74.523 | 74.596 |
 
 ### Valor y política óptima
 
-Con $NC=\$60$, $d=3\%$ y $M=\$2$, la política actual $(24,24,24,24,24)$ obtiene un LTV de **\$69.58**. La política óptima
+Con $NC=60$, $d=3\%$ y $M=2$ (valores en USD), la política actual $(24,24,24,24,24)$ obtiene un LTV de **\$69.58**. La política óptima
 
 $$
 (9,12,15,16,17)
@@ -53,7 +53,7 @@ $$
 
 obtiene **\$74.60**, una ganancia de **\$5.02 por cliente (7.2 %)**. La empresa debería dejar de contactar a los clientes de frecuencia 1 después de la recencia 9, a los de frecuencia 2 después de la 12, y así sucesivamente; los clientes más frecuentes justifican más intentos.
 
-Con $M=\$1$ la política óptima es $(23,24,24,24,24)$ y la ganancia es casi nula (\$0.005). El valor de optimizar aparece cuando el costo de contacto es alto: con $M=\$4$ y $d=3\%$, la política actual destruye valor (LTV \$29.97) y la óptima lo lleva a **\$63.61**, una mejora de **112 %**.
+Con $M=1$ USD la política óptima es $(23,24,24,24,24)$ y la ganancia es casi nula (\$0.005). El valor de optimizar aparece cuando el costo de contacto es alto: con $M=4$ USD y $d=3\%$, la política actual destruye valor (LTV \$29.97) y la óptima lo lleva a **\$63.61**, una mejora de **112 %**.
 
 ![LTV y política óptima según el costo de marketing](results/figures/f04_ltv_vs_costo.png)
 

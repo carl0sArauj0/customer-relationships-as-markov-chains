@@ -2,9 +2,9 @@
 
 Este directorio contiene las tablas, figuras y el resumen numérico generados por el pipeline. Todos los resultados corresponden a los parámetros del caso de estudio del paper, salvo que se indique otra cosa:
 
-- Contribución neta por compra: $NC=\$60$.
+- Contribución neta por compra: $NC=60$ USD.
 - Tasa de descuento: $d=3\%$ por periodo.
-- Costo de marketing: $M=\$2$ por periodo (el caso base del paper).
+- Costo de marketing: $M=2$ USD por periodo (el caso base del paper).
 - Estados: recencia $1,\dots,24$, frecuencia $1,\dots,5$, más “ex cliente” (121 estados).
 - Simulación: 20 000 clientes, semilla 2026.
 
@@ -22,17 +22,17 @@ Las cifras exactas están en `resumen.json`. Los valores de la simulación puede
 
 El ejemplo de Jane Doe se reproduce con error menor a \$0.001. El caso del catálogo presenta un error absoluto máximo de **\$0.121 (0.16 %)**, atribuible a que la tabla de probabilidades del paper está redondeada a tres decimales. La política óptima coincide con la reportada: $(9,12,15,16,17)$.
 
-| Caso | Paper | Calculado | Diferencia |
+| Caso | Paper (USD) | Calculado (USD) | Diferencia (USD) |
 |---|---:|---:|---:|
-| Jane Doe, $T=4$, $r=1$ | 50.115 | 50.115 | 0.000 |
-| Jane Doe, $T=\infty$, $r=1$ | 52.320 | 52.320 | 0.000 |
-| Jane Doe, corte en $r=4$, $r=1$ | 53.149 | 53.149 | 0.000 |
-| Catálogo, $M=\$1$, actual | 89.264 | 89.383 | 0.119 |
-| Catálogo, $M=\$1$, óptima | 89.267 | 89.388 | 0.121 |
-| Catálogo, $M=\$2$, actual | 69.470 | 69.580 | 0.110 |
-| Catálogo, $M=\$2$, $(3,6,9,12,14)$ | 71.487 | 71.524 | 0.037 |
-| Catálogo, $M=\$2$, $(8,12,15,16,17)$ | 74.519 | 74.586 | 0.067 |
-| Catálogo, $M=\$2$, óptima | 74.523 | 74.596 | 0.073 |
+| Jane Doe, T=4, r=1 | 50.115 | 50.115 | 0.000 |
+| Jane Doe, T = ∞, r=1 | 52.320 | 52.320 | 0.000 |
+| Jane Doe, corte en r=4, r=1 | 53.149 | 53.149 | 0.000 |
+| Catálogo, M = 1 USD, actual | 89.264 | 89.383 | 0.119 |
+| Catálogo, M = 1 USD, óptima | 89.267 | 89.388 | 0.121 |
+| Catálogo, M = 2 USD, actual | 69.470 | 69.580 | 0.110 |
+| Catálogo, M = 2 USD, (3,6,9,12,14) | 71.487 | 71.524 | 0.037 |
+| Catálogo, M = 2 USD, (8,12,15,16,17) | 74.519 | 74.586 | 0.067 |
+| Catálogo, M = 2 USD, óptima | 74.523 | 74.596 | 0.073 |
 
 La tabla completa, estado por estado, está en [`tables/t02_validacion_paper.csv`](tables/t02_validacion_paper.csv).
 
@@ -54,7 +54,7 @@ Bajo la política actual $(24,24,24,24,24)$, el cliente que acaba de comprar tie
 
 ![Figura 2](figures/f02_mapa_valor_actual.png)
 
-**Figura 2.** LTV esperado por estado $(r,f)$ bajo la política actual, con $M=\$2$. El rojo indica valor negativo y el azul/verde valor positivo. La línea blanca marca el último estado que contacta la política óptima; por encima de esa frontera, el cliente ya no debería recibir más contactos. Datos: [`tables/t10_valor_estados_actual.csv`](tables/t10_valor_estados_actual.csv) y, para la política óptima, [`tables/t11_valor_estados_optimo.csv`](tables/t11_valor_estados_optimo.csv).
+**Figura 2.** LTV esperado por estado $(r,f)$ bajo la política actual, con $M=2$ USD. El rojo indica valor negativo y el azul/verde valor positivo. La línea blanca marca el último estado que contacta la política óptima; por encima de esa frontera, el cliente ya no debería recibir más contactos. Datos: [`tables/t10_valor_estados_actual.csv`](tables/t10_valor_estados_actual.csv) y, para la política óptima, [`tables/t11_valor_estados_optimo.csv`](tables/t11_valor_estados_optimo.csv).
 
 El algoritmo de mejora de política parte de la política actual y la mejora en tres pasos:
 
@@ -66,45 +66,45 @@ con LTV $69.580\to71.524\to74.586\to74.596$. La ganancia total es **\$5.016 por 
 
 ![Figura 3](figures/f03_iteracion_politicas.png)
 
-**Figura 3.** Izquierda: evolución del LTV evaluado en cada iteración para $M=\$1$ y $M=\$2$. Derecha: evolución de los cinco cortes de recencia para $M=\$2$. La tabla de la traza es [`tables/t04_iteracion_politicas.csv`](tables/t04_iteracion_politicas.csv).
+**Figura 3.** Izquierda: evolución del LTV evaluado en cada iteración para $M=1$ USD y $M=2$ USD. Derecha: evolución de los cinco cortes de recencia para $M=2$ USD. La tabla de la traza es [`tables/t04_iteracion_politicas.csv`](tables/t04_iteracion_politicas.csv).
 
 ---
 
 ## 4. Efecto del costo de marketing
 
-Cuando el contacto es barato, la política actual ya es casi óptima: con $M=\$1$ la ganancia de optimizar es \$0.005. A medida que el costo sube, la política actual se vuelve cada vez más costosa y la optimización gana relevancia. Con $M=\$4$ y $d=3\%$:
+Cuando el contacto es barato, la política actual ya es casi óptima: con $M=1$ USD la ganancia de optimizar es \$0.005. A medida que el costo sube, la política actual se vuelve cada vez más costosa y la optimización gana relevancia. Con $M=4$ USD y $d=3\%$:
 
 - política actual: LTV **\$29.97**;
 - política óptima: LTV **\$63.61**;
 - ganancia: **\$33.64 por cliente (112 %)**.
 
-La política óptima corta antes a todos los clientes, pero sobre todo a los de baja frecuencia: con $M=\$4$ los cortes son $(2,3,4,5,6)$. El mensaje gerencial es claro: **el costo de contacto no solo reduce el LTV; cambia radicalmente a quién vale la pena contactar**.
+La política óptima corta antes a todos los clientes, pero sobre todo a los de baja frecuencia: con $M=4$ USD los cortes son $(2,3,4,5,6)$. El mensaje gerencial es claro: **el costo de contacto no solo reduce el LTV; cambia radicalmente a quién vale la pena contactar**.
 
 ![Figura 4](figures/f04_ltv_vs_costo.png)
 
-**Figura 4.** Izquierda: LTV de la política actual y de la política óptima para distintos costos de marketing. El área sombreada es la ganancia de optimizar. Derecha: cortes óptimos por frecuencia. La línea vertical marca el caso del paper ($M=\$2$). Datos: [`tables/t05_barrido_costo.csv`](tables/t05_barrido_costo.csv).
+**Figura 4.** Izquierda: LTV de la política actual y de la política óptima para distintos costos de marketing. El área sombreada es la ganancia de optimizar. Derecha: cortes óptimos por frecuencia. La línea vertical marca el caso del paper ($M=2$ USD). Datos: [`tables/t05_barrido_costo.csv`](tables/t05_barrido_costo.csv).
 
 ---
 
 ## 5. Comparación con heurísticas
 
-La política óptima supera a las heurísticas de corte uniforme y a las políticas intermedias del paper. Con $M=\$2$:
+La política óptima supera a las heurísticas de corte uniforme y a las políticas intermedias del paper. Con $M=2$ USD:
 
-| Política | LTV | Ganancia vs. actual |
+| Política | LTV (USD) | Ganancia vs. actual (USD) |
 |---|---:|---:|
-| Óptima $(9,12,15,16,17)$ | \$74.60 | +\$5.02 (7.2 %) |
-| Cuasi-óptima $(8,12,15,16,17)$ | \$74.59 | +\$5.01 (7.2 %) |
-| Escalonada $(6,9,12,15,18)$ | \$74.18 | +\$4.60 (6.6 %) |
-| Uniforme 12 | \$74.06 | +\$4.48 (6.4 %) |
-| Uniforme 6 | \$73.33 | +\$3.75 (5.4 %) |
-| Intermedia $(3,6,9,12,14)$ | \$71.52 | +\$1.94 (2.8 %) |
-| Actual $(24,24,24,24,24)$ | \$69.58 | — |
+| Óptima (9,12,15,16,17) | 74.60 | +5.02 (7.2 %) |
+| Cuasi-óptima (8,12,15,16,17) | 74.59 | +5.01 (7.2 %) |
+| Escalonada (6,9,12,15,18) | 74.18 | +4.60 (6.6 %) |
+| Uniforme 12 | 74.06 | +4.48 (6.4 %) |
+| Uniforme 6 | 73.33 | +3.75 (5.4 %) |
+| Intermedia (3,6,9,12,14) | 71.52 | +1.94 (2.8 %) |
+| Actual (24,24,24,24,24) | 69.58 | — |
 
 Una heurística sencilla como “contactar hasta recencia 12” captura la mayor parte de la ganancia, pero la política óptima aún aporta \$0.53 adicionales por cliente. La tabla completa, con compras y vida activa esperadas, está en [`tables/t06_comparacion_politicas.csv`](tables/t06_comparacion_politicas.csv).
 
 ![Figura 5](figures/f05_comparacion_politicas.png)
 
-**Figura 5.** Comparación del LTV de distintas políticas de contacto con $M=\$2$. La política actual aparece en gris y la óptima en verde.
+**Figura 5.** Comparación del LTV de distintas políticas de contacto con $M=2$ USD. La política actual aparece en gris y la óptima en verde.
 
 ---
 
@@ -123,7 +123,7 @@ La distribución es asimétrica a la derecha: unos pocos clientes de alta frecue
 
 ![Figura 6](figures/f06_distribucion_ltv.png)
 
-**Figura 6.** Distribución del valor presente por cliente bajo la política óptima ($M=\$2$, 20 000 clientes). La línea roja es la media simulada, la punteada ámbar el LTV analítico y la punteada gris la mediana. La banda sombreada va del percentil 5 al 95. Datos: [`tables/t07_resumen_montecarlo.csv`](tables/t07_resumen_montecarlo.csv).
+**Figura 6.** Distribución del valor presente por cliente bajo la política óptima ($M=2$ USD, 20 000 clientes). La línea roja es la media simulada, la punteada ámbar el LTV analítico y la punteada gris la mediana. La banda sombreada va del percentil 5 al 95. Datos: [`tables/t07_resumen_montecarlo.csv`](tables/t07_resumen_montecarlo.csv).
 
 ---
 
@@ -149,7 +149,7 @@ Se evaluaron 13 costos y 7 tasas de descuento (91 combinaciones). El LTV óptimo
 
 ![Figura 9](figures/f09_sensibilidad_costo_descuento.png)
 
-**Figura 9.** LTV óptimo en función del costo de marketing y la tasa de descuento. La estrella marca el caso del paper ($M=\$2$, $d=3\%$). Datos: [`tables/t08_sensibilidad_costo_descuento.csv`](tables/t08_sensibilidad_costo_descuento.csv).
+**Figura 9.** LTV óptimo en función del costo de marketing y la tasa de descuento. La estrella marca el caso del paper ($M=2$ USD, $d=3\%$). Datos: [`tables/t08_sensibilidad_costo_descuento.csv`](tables/t08_sensibilidad_costo_descuento.csv).
 
 Abrir la superficie 3D interactiva: [`figures/f11_superficie_ltv.html`](figures/f11_superficie_ltv.html). El archivo carga Plotly desde un CDN, por lo que requiere conexión a internet; la versión estática equivalente es la Figura 9.
 
@@ -169,15 +169,15 @@ Un aumento de 10 % en las probabilidades de recompra eleva el LTV óptimo **6.8 
 |---|---|
 | [`t01_jane_doe_horizontes.csv`](tables/t01_jane_doe_horizontes.csv) | Valores de Jane Doe para horizontes 0–10 y horizonte infinito. |
 | [`t02_validacion_paper.csv`](tables/t02_validacion_paper.csv) | Comparación detallada paper vs. implementación (21 filas). |
-| [`t03_politicas_catalogo.csv`](tables/t03_politicas_catalogo.csv) | Políticas representativas para $M=\$1$ y $M=\$2$, con LTV y métricas. |
+| [`t03_politicas_catalogo.csv`](tables/t03_politicas_catalogo.csv) | Políticas representativas para M = 1 USD y M = 2 USD, con LTV y métricas. |
 | [`t04_iteracion_politicas.csv`](tables/t04_iteracion_politicas.csv) | Traza del algoritmo de mejora de política. |
 | [`t05_barrido_costo.csv`](tables/t05_barrido_costo.csv) | LTV actual y óptimo, cortes y métricas para 13 costos. |
-| [`t06_comparacion_politicas.csv`](tables/t06_comparacion_politicas.csv) | Comparación con heurísticas a $M=\$2$. |
+| [`t06_comparacion_politicas.csv`](tables/t06_comparacion_politicas.csv) | Comparación con heurísticas a M = 2 USD. |
 | [`t07_resumen_montecarlo.csv`](tables/t07_resumen_montecarlo.csv) | Validación analítica vs. simulación. |
 | [`t08_sensibilidad_costo_descuento.csv`](tables/t08_sensibilidad_costo_descuento.csv) | Malla costo × descuento (91 filas). |
 | [`t09_barrido_probabilidades.csv`](tables/t09_barrido_probabilidades.csv) | Sensibilidad a las probabilidades de recompra. |
-| [`t10_valor_estados_actual.csv`](tables/t10_valor_estados_actual.csv) | Grid $24\times5$ de LTV bajo la política actual. |
-| [`t11_valor_estados_optimo.csv`](tables/t11_valor_estados_optimo.csv) | Grid $24\times5$ de LTV bajo la política óptima. |
+| [`t10_valor_estados_actual.csv`](tables/t10_valor_estados_actual.csv) | Grid 24 × 5 de LTV bajo la política actual. |
+| [`t11_valor_estados_optimo.csv`](tables/t11_valor_estados_optimo.csv) | Grid 24 × 5 de LTV bajo la política óptima. |
 | [`t12_trayectorias_muestra.csv`](tables/t12_trayectorias_muestra.csv) | 20 trayectorias simuladas (cliente, periodo, recencia, frecuencia, activo). |
 | [`t13_curvas_cohorte.csv`](tables/t13_curvas_cohorte.csv) | Supervivencia y compras por periodo para ambas políticas. |
 

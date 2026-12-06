@@ -125,7 +125,7 @@ repetir:
     politica <- nueva_politica
 ```
 
-El algoritmo termina en pocas iteraciones porque el espacio de políticas de corte es pequeño y la evaluación es exacta. En el caso de $M=\$2$ se obtiene la secuencia
+El algoritmo termina en pocas iteraciones porque el espacio de políticas de corte es pequeño y la evaluación es exacta. En el caso de $M=2$ USD se obtiene la secuencia
 
 $$
 (24,24,24,24,24)\to(3,6,9,12,14)\to(8,12,15,16,17)\to(9,12,15,16,17),
@@ -157,14 +157,14 @@ La complejidad dominante es la solución de un sistema denso de $n=121$ ecuacion
 
 El ejemplo de Jane Doe se reproduce con error menor a \$0.001. En el caso del catálogo, las diferencias frente a los valores publicados son inferiores a **\$0.121** (0.16 %), atribuibles a que la tabla de probabilidades del paper está redondeada a tres decimales. Los resultados son:
 
-| Caso | Paper | Calculado |
+| Caso | Paper (USD) | Calculado (USD) |
 |---|---:|---:|
-| Jane Doe, $T=4$, $r=1$ | 50.115 | 50.115 |
-| Jane Doe, $T=\infty$, $r=1$ | 52.320 | 52.320 |
-| Jane Doe, corte en $r=4$, $r=1$ | 53.149 | 53.149 |
-| Catálogo, $M=\$1$, política actual | 89.264 | 89.383 |
-| Catálogo, $M=\$2$, política actual | 69.470 | 69.580 |
-| Catálogo, $M=\$2$, política $(9,12,15,16,17)$ | 74.523 | 74.596 |
+| Jane Doe, T=4, r=1 | 50.115 | 50.115 |
+| Jane Doe, T = ∞, r=1 | 52.320 | 52.320 |
+| Jane Doe, corte en r=4, r=1 | 53.149 | 53.149 |
+| Catálogo, M = 1 USD, política actual | 89.264 | 89.383 |
+| Catálogo, M = 2 USD, política actual | 69.470 | 69.580 |
+| Catálogo, M = 2 USD, política (9,12,15,16,17) | 74.523 | 74.596 |
 
 La política óptima coincide con la del paper, y el orden de magnitud y las conclusiones gerenciales se mantienen.
 
