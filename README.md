@@ -51,7 +51,7 @@ Con \(NC=\$60\), \(d=3\%\) y \(M=\$2\), la política actual \((24,24,24,24,24)\)
 (9,12,15,16,17)
 \]
 
-obtiene **\$74.60**, una ganancia de **\$5.02 por cliente (7.2 %)**. La empresa debería cortar a los clientes de frecuencia 1 en recencia 9, a los de frecuencia 2 en 12, y así sucesivamente; los clientes más frecuentes justifican más intentos.
+obtiene **\$74.60**, una ganancia de **\$5.02 por cliente (7.2 %)**. La empresa debería dejar de contactar a los clientes de frecuencia 1 después de la recencia 9, a los de frecuencia 2 después de la 12, y así sucesivamente; los clientes más frecuentes justifican más intentos.
 
 Con \(M=\$1\) la política óptima es \((23,24,24,24,24)\) y la ganancia es casi nula (\$0.005). El valor de optimizar aparece cuando el costo de contacto es alto: con \(M=\$4\) y \(d=3\%\), la política actual destruye valor (LTV \$29.97) y la óptima lo lleva a **\$63.61**, una mejora de **112 %**.
 
