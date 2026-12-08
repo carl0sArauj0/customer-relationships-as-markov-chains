@@ -46,6 +46,7 @@ class SimulationResult:
             "ltv_minimo": float(pv.min()),
             "ltv_maximo": float(pv.max()),
             "proporcion_ltv_no_positivo": float(np.mean(pv <= 0.0)),
+            "proporcion_sin_recompra": float(np.mean(self.purchases <= 1.0 + 1e-12)),
             "compras_medias": float(self.purchases.mean()),
             "vida_activa_media": float(self.lifetime.mean()),
         }

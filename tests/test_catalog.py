@@ -69,3 +69,12 @@ def test_value_grid_shape(model2):
     result = model2.evaluate_policy((9, 12, 15, 16, 17))
     assert result.value_grid.shape == (24, 5)
     assert result.value_grid[0, 0] == pytest.approx(result.ltv)
+
+
+def test_no_repurchase_probability(model2):
+    result = model2.policy_iteration()
+    probability = model2.no_repurchase_probability(result.optimal)
+    assert probability == pytest.approx(0.636281, abs=1e-6)
+    assert model2.policy_metrics(result.optimal)["probability_no_repurchase"] == pytest.approx(
+        probability
+    )

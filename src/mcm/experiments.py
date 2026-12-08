@@ -409,6 +409,27 @@ def run_monte_carlo(n_customers: int = 20_000, seed: int = 2026) -> dict[str, An
             "error_estandar": np.nan,
             "z": np.nan,
         },
+        {
+            "metrica": "Proporción sin recompra",
+            "valor_analitico": analytic["probability_no_repurchase"],
+            "valor_simulado": summary["proporcion_sin_recompra"],
+            "diferencia": summary["proporcion_sin_recompra"]
+            - analytic["probability_no_repurchase"],
+            "error_estandar": np.sqrt(
+                analytic["probability_no_repurchase"]
+                * (1.0 - analytic["probability_no_repurchase"])
+                / n_customers
+            ),
+            "z": (
+                summary["proporcion_sin_recompra"]
+                - analytic["probability_no_repurchase"]
+            )
+            / np.sqrt(
+                analytic["probability_no_repurchase"]
+                * (1.0 - analytic["probability_no_repurchase"])
+                / n_customers
+            ),
+        },
     ]
     summary_df = pd.DataFrame(rows)
     save_table(summary_df, "t07_resumen_montecarlo.csv")
@@ -540,6 +561,12 @@ def write_summary_json(
             "z_ltv": float(montecarlo["summary_dict"]["z_ltv"]),
             "compras_medias": float(montecarlo["simulation"].purchases.mean()),
             "vida_activa_media": float(montecarlo["simulation"].lifetime.mean()),
+            "proporcion_sin_recompra_analitica": float(
+                montecarlo["analytic"]["probability_no_repurchase"]
+            ),
+            "proporcion_sin_recompra_simulada": float(
+                montecarlo["summary_dict"]["proporcion_sin_recompra"]
+            ),
         },
     }
     path = Path(TABLES_DIR).parent / "resumen.json"

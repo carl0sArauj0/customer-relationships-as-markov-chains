@@ -323,6 +323,7 @@ class CatalogModel:
                 "expected_future_purchases": 0.0,
                 "expected_total_purchases": 0.0,
                 "absorption_probability": 0.0,
+                "probability_no_repurchase": 1.0,
             }
 
         Q = chain.P[np.ix_(contacted, contacted)]
@@ -336,7 +337,22 @@ class CatalogModel:
             "expected_future_purchases": expected_future,
             "expected_total_purchases": 1.0 + expected_future,
             "absorption_probability": float(visits @ (1.0 - Q.sum(axis=1))),
+            "probability_no_repurchase": self.no_repurchase_probability(result),
         }
+
+    def no_repurchase_probability(self, result: PolicyResult) -> float:
+        """Probabilidad de no volver a comprar antes de que la política corte.
+
+        Si no hay compras, la frecuencia se queda en 1 y la recencia avanza
+        desde 1 hasta el corte de la frecuencia 1. Por eso la probabilidad es
+        el producto de ``1 - p_{r,1}`` para ``r = 1, ..., c_1``.
+        """
+        if result.cutoffs is None:
+            return float("nan")
+        cutoff = int(result.cutoffs[0])
+        if cutoff <= 0:
+            return 1.0
+        return float(np.prod(1.0 - self.probabilities[:cutoff, 0]))
 
     def survival_and_purchases(
         self,
