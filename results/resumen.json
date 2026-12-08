@@ -72,6 +72,8 @@
     "ltv_analitico": 74.5955451970494,
     "z_ltv": 0.7538772253658129,
     "compras_medias": 1.7643,
-    "vida_activa_media": 13.78775
+    "vida_activa_media": 13.78775,
+    "proporcion_sin_recompra_analitica": 0.6362810438597499,
+    "proporcion_sin_recompra_simulada": 0.63465
   }
 }
