@@ -20,7 +20,7 @@ Las cifras exactas están en `resumen.json`. Los valores de la simulación puede
 
 ## 1. Validación frente al paper
 
-El ejemplo de Jane Doe se reproduce con error menor a \$0.001. El caso del catálogo presenta un error absoluto máximo de **\$0.121 (0.16 %)**, atribuible a que la tabla de probabilidades del paper está redondeada a tres decimales. La política óptima coincide con la reportada: $(9,12,15,16,17)$.
+El ejemplo de Jane Doe se reproduce con error menor a \$0.001. El caso del catálogo presenta un error absoluto máximo de **\$0.121** y un error relativo máximo de **0.16 %**, atribuible a que la tabla de probabilidades del paper está redondeada a tres decimales. La política óptima coincide con la reportada: $(9,12,15,16,17)$.
 
 | Caso | Paper (USD) | Calculado (USD) | Diferencia (USD) |
 |---|---:|---:|---:|
@@ -115,21 +115,21 @@ El LTV promedio es \$74.88 en la simulación, consistente con el valor analític
 - mediana: **\$44.20**;
 - percentil 5: **\$44.20**;
 - percentil 95: **\$189.90**;
-- cerca del **25 %** de los clientes no vuelve a comprar y se queda en el valor mínimo;
-- vida activa media: **13.73 periodos**;
+- **63.6 %** de los clientes no realiza ninguna compra futura y se queda en el mínimo (**63.5 %** en la simulación);
+- vida activa media: **13.79 periodos** en la simulación (**13.73** analíticos);
 - compras totales medias: **1.76** (incluida la compra inicial).
 
-La distribución es asimétrica a la derecha: unos pocos clientes de alta frecuencia explican una parte desproporcionada del valor. Esto justifica una política diferenciada por frecuencia y explica por qué el promedio puede ser una métrica engañosa para decisiones de contacto.
+El mínimo analítico es **\$44.196** y coincide con la mediana y el percentil 5 porque el 63.6 % no compra nunca más y la política lo abandona en recencia 10. La distribución combina esa masa en el mínimo con una cola derecha larga: una minoría de clientes de alta frecuencia explica una parte desproporcionada del valor. Esto justifica una política diferenciada por frecuencia y explica por qué el promedio puede ser una métrica engañosa para decisiones de contacto.
 
 ![Figura 6](figures/f06_distribucion_ltv.png)
 
-**Figura 6.** Distribución del valor presente por cliente bajo la política óptima ($M=2$ USD, 20 000 clientes). La línea roja es la media simulada, la punteada ámbar el LTV analítico y la punteada gris la mediana. La banda sombreada va del percentil 5 al 95. Datos: [`tables/t07_resumen_montecarlo.csv`](tables/t07_resumen_montecarlo.csv).
+**Figura 6.** Distribución del valor presente por cliente bajo la política óptima ($M=2$ USD, 20 000 clientes). El pico en \$44.20 concentra al 63.6 % de los clientes (63.5 % simulado). La línea roja es la media simulada, la punteada ámbar el LTV analítico y la punteada gris la mediana. La banda sombreada va del percentil 5 al 95. Datos: [`tables/t07_resumen_montecarlo.csv`](tables/t07_resumen_montecarlo.csv).
 
 ---
 
 ## 7. Dinámica de la cohorte y trayectorias
 
-La política óptima contacta a menos clientes y durante menos tiempo: la vida activa media baja de 31.90 a 13.73 periodos, y las compras esperadas de 2.24 a 1.76. Aun así, el LTV sube, porque se eliminan los contactos con valor esperado negativo. La curva de supervivencia de la política óptima cae antes, pero la empresa gana valor al concentrar el presupuesto en los clientes con mayor probabilidad de recompra.
+La política óptima contacta a menos clientes y durante menos tiempo: según el cálculo analítico, la vida activa media baja de 31.90 a 13.73 periodos y las compras esperadas de 2.24 a 1.76. Aun así, el LTV sube, porque se eliminan los contactos con valor esperado negativo. La curva de supervivencia de la política óptima cae antes —hasta 0.364 en el periodo 9—, pero la empresa gana valor al concentrar el presupuesto en los clientes con mayor probabilidad de recompra.
 
 ![Figura 7](figures/f07_supervivencia_compras.png)
 

@@ -155,7 +155,7 @@ La complejidad dominante es la solución de un sistema denso de $n=121$ ecuacion
 
 ## 7. Validación
 
-El ejemplo de Jane Doe se reproduce con error menor a \$0.001. En el caso del catálogo, las diferencias frente a los valores publicados son inferiores a **\$0.121** (0.16 %), atribuibles a que la tabla de probabilidades del paper está redondeada a tres decimales. Los resultados son:
+El ejemplo de Jane Doe se reproduce con error menor a \$0.001. En el caso del catálogo, las diferencias frente a los valores publicados son inferiores a **\$0.121**, con un error relativo máximo de **0.16 %**, atribuibles a que la tabla de probabilidades del paper está redondeada a tres decimales. Los resultados son:
 
 | Caso | Paper (USD) | Calculado (USD) |
 |---|---:|---:|

@@ -33,7 +33,7 @@ El modelo representa la relación como una cadena de Markov con estados $(r,f)$,
 
 ### Reproducción del paper
 
-El ejemplo de Jane Doe se reproduce con error menor a \$0.001. En el caso del catálogo, el error absoluto máximo es **\$0.121 (0.16 %)**, atribuible al redondeo de la tabla de probabilidades publicada a tres decimales. La política óptima coincide con la del paper.
+El ejemplo de Jane Doe se reproduce con error menor a \$0.001. En el caso del catálogo, el error absoluto máximo es **\$0.121** y el error relativo máximo es **0.16 %**, atribuible al redondeo de la tabla de probabilidades publicada a tres decimales. La política óptima coincide con la del paper.
 
 | Caso | Paper (USD) | Calculado (USD) |
 |---|---:|---:|
@@ -59,15 +59,15 @@ Con $M=1$ USD la política óptima es $(23,24,24,24,24)$ y la ganancia es casi n
 
 ### Distribución individual y simulación
 
-La simulación de 20 000 clientes bajo la política óptima produce un LTV medio de **\$74.88**, consistente con el valor analítico de \$74.60 ($z=0.75$). La distribución es muy asimétrica:
+La simulación de 20 000 clientes bajo la política óptima produce un LTV medio de **\$74.88**, consistente con el valor analítico de \$74.60 ($z=0.75$). La distribución combina una masa del **63.6 %** en el valor mínimo con una cola derecha larga:
 
-- mediana: **\$44.20**;
+- mediana: **\$44.20**, igual al percentil 5;
 - percentil 95: **\$189.90**;
-- cerca del **25 %** de los clientes no vuelve a comprar y se queda en el valor mínimo;
-- vida activa media: **13.73 periodos**;
+- **63.6 %** de los clientes no realiza ninguna compra futura y se queda en el mínimo (**63.5 %** en la simulación);
+- vida activa media: **13.79 periodos** en la simulación (**13.73** analíticos);
 - compras totales medias: **1.76** (incluida la compra inicial).
 
-El promedio esconde una heterogeneidad enorme: unos pocos clientes de alta frecuencia explican buena parte del valor. Por eso la política óptima protege a los clientes valiosos y corta antes a los de baja frecuencia.
+El mínimo analítico es **\$44.196** y coincide con la mediana y el percentil 5 precisamente porque el 63.6 % no compra nunca más y la política lo abandona en recencia 10. El promedio esconde una heterogeneidad enorme: una minoría de clientes de alta frecuencia explica buena parte del valor. Por eso la política óptima protege a los clientes valiosos y corta antes a los de baja frecuencia.
 
 ![Distribución del LTV por cliente](results/figures/f06_distribucion_ltv.png)
 
