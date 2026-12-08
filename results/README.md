@@ -34,7 +34,7 @@ El ejemplo de Jane Doe se reproduce con error menor a \$0.001. El caso del catá
 | Catálogo, M = 2 USD, (8,12,15,16,17) | 74.519 | 74.586 | 0.067 |
 | Catálogo, M = 2 USD, óptima | 74.523 | 74.596 | 0.073 |
 
-La tabla completa, estado por estado, está en [`tables/t02_validacion_paper.csv`](tables/t02_validacion_paper.csv).
+La tabla completa de validación está en [`tables/t02_validacion_paper.csv`](tables/t02_validacion_paper.csv).
 
 ---
 
@@ -129,7 +129,7 @@ El mínimo analítico es **\$44.196** y coincide con la mediana y el percentil 5
 
 ## 7. Dinámica de la cohorte y trayectorias
 
-La política óptima contacta a menos clientes y durante menos tiempo: según el cálculo analítico, la vida activa media baja de 31.90 a 13.73 periodos y las compras esperadas de 2.24 a 1.76. Aun así, el LTV sube, porque se eliminan los contactos con valor esperado negativo. La curva de supervivencia de la política óptima cae antes —hasta 0.364 en el periodo 9—, pero la empresa gana valor al concentrar el presupuesto en los clientes con mayor probabilidad de recompra.
+La política óptima mantiene activos a menos clientes y durante menos tiempo: según el cálculo analítico, la vida activa media baja de 31.90 a 13.73 periodos y las compras esperadas de 2.24 a 1.76. Aun así, el LTV sube, porque se eliminan los contactos con valor esperado negativo. La curva de supervivencia de la política óptima cae antes —hasta 0.364 en el periodo 9—, pero la empresa gana valor al concentrar el presupuesto en los clientes con mayor probabilidad de recompra.
 
 ![Figura 7](figures/f07_supervivencia_compras.png)
 
@@ -197,7 +197,7 @@ Un aumento de 10 % en las probabilidades de recompra eleva el LTV óptimo **6.8 
 | 10 | [`f10_probabilidades_recompra.png`](figures/f10_probabilidades_recompra.png) | Sensibilidad a la recompra. |
 | 11 | [`f11_superficie_ltv.html`](figures/f11_superficie_ltv.html) | Superficie 3D interactiva (Plotly). |
 
-Todas las figuras están también en PDF en la misma carpeta, con el mismo nombre.
+Todas las figuras estáticas (1–10) están también en PDF en la misma carpeta, con el mismo nombre; la Figura 11 es interactiva en HTML.
 
 ---
 
