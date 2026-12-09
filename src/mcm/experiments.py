@@ -434,6 +434,19 @@ def run_monte_carlo(n_customers: int = 20_000, seed: int = 2026) -> dict[str, An
     summary_df = pd.DataFrame(rows)
     save_table(summary_df, "t07_resumen_montecarlo.csv")
 
+    # Distribución binned para las gráficas de la presentación en R.
+    counts, edges = np.histogram(simulation.pv, bins=52, range=(40.0, 560.0))
+    distribution = pd.DataFrame(
+        {
+            "limite_inferior": edges[:-1],
+            "limite_superior": edges[1:],
+            "punto_medio": (edges[:-1] + edges[1:]) / 2.0,
+            "conteo": counts.astype(int),
+            "densidad": counts / (n_customers * (edges[1] - edges[0])),
+        }
+    )
+    save_table(distribution, "t14_distribucion_ltv.csv")
+
     curves_opt = model.survival_and_purchases(optimal.optimal, periods=40)
     curves_current = model.survival_and_purchases(current, periods=40)
     curves_opt["politica"] = "Óptima (9,12,15,16,17)"

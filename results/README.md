@@ -180,6 +180,7 @@ Un aumento de 10 % en las probabilidades de recompra eleva el LTV óptimo **6.8 
 | [`t11_valor_estados_optimo.csv`](tables/t11_valor_estados_optimo.csv) | Grid 24 × 5 de LTV bajo la política óptima. |
 | [`t12_trayectorias_muestra.csv`](tables/t12_trayectorias_muestra.csv) | 20 trayectorias simuladas (cliente, periodo, recencia, frecuencia, activo). |
 | [`t13_curvas_cohorte.csv`](tables/t13_curvas_cohorte.csv) | Supervivencia y compras por periodo para ambas políticas. |
+| [`t14_distribucion_ltv.csv`](tables/t14_distribucion_ltv.csv) | Distribución binned del LTV individual (52 bins) para las gráficas de la presentación. |
 
 ## 10. Índice de figuras
 

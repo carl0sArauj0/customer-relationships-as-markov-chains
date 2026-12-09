@@ -163,6 +163,7 @@ make test
 - `results/tables/t09_barrido_probabilidades.csv`: sensibilidad a la recompra.
 - `results/tables/t10` y `t11`: grids de valor por estado (actual y óptimo).
 - `results/tables/t12` y `t13`: trayectorias de muestra y curvas de cohorte.
+- `results/tables/t14`: distribución binned del LTV individual para la presentación en R.
 - `results/figures/f01`–`f10`: figuras en PNG y PDF; `f11`: superficie 3D interactiva en HTML.
 
 El índice completo, con pies de figura e interpretación, está en [`results/README.md`](results/README.md). La explicación del algoritmo para pegar en el informe está en [`docs/algoritmo.md`](docs/algoritmo.md).
