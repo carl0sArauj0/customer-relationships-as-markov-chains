@@ -1,124 +1,100 @@
 # Guión de la presentación
 
 **Tema:** Relaciones cliente–empresa como cadenas de Markov  
-**Duración objetivo:** 9–10 minutos de exposición + preguntas  
+**Duración objetivo:** **7:00 minutos** de exposición + preguntas  
 **Estructura:** 12 diapositivas divididas en 3 partes, una por integrante.
 
-> Reemplazar “Integrante 1”, “Integrante 2” e “Integrante 3” por los nombres reales. Si el tiempo es muy corto, se pueden omitir las diapositivas 6 y 9; las demás sostienen la historia completa.
+> Los tiempos están calculados para hablar sin leer, a un ritmo pausado de 115–125 palabras por minuto y con pausas para señalar las gráficas. Ensayar con cronómetro. Si falta tiempo, omitir la diapositiva 6 (algoritmo) y la 9 (cohorte); mantener 2, 3, 5, 8, 10 y 11.
 
-| Parte | Integrante | Diapositivas | Tiempo sugerido |
-|---|---|---|---|
-| 1. Problema, modelo y validación | Integrante 1 | 1–4 | 3:00 |
-| 2. Política óptima y costo | Integrante 2 | 5–7 | 3:00 |
-| 3. Simulación, sensibilidad y conclusiones | Integrante 3 | 8–12 | 3:30 |
+| Parte | Integrante | Diapositivas | Tiempo | Enfoque |
+|---|---|---|---|---|
+| 1. Problema, modelo y validación | **Alhim Zahir Velasquez Giraldo** | 1–4 | 2:25 | Conceptos y modelo |
+| 2. Política óptima y costo | **Samuel Gerard Alape Hastamorir** | 5–7 | 2:15 | Algoritmo y decisión |
+| 3. Simulación, sensibilidad y conclusiones | **Carlos Ernesto Araújo Romero** | 8–12 | 2:20 | Narrativa y gráficas |
+
+> La parte de Carlos es la más **narrativa y visual**: no desarrolla el algoritmo, sino que interpreta la simulación, la sensibilidad y el cierre. Es la parte más sencilla de exponer.
 
 ---
 
 # Parte 1 · Problema, modelo y validación
 
-## Diapositiva 1 — Portada
+**Alhim Zahir Velasquez Giraldo — 2:25**
 
-**Integrante 1:**
+## Diapositiva 1 — Portada · 0:00–0:15
 
-> Buenas tardes. Vamos a presentar el trabajo *Relaciones cliente–empresa como cadenas de Markov*, basado en el paper de Pfeifer y Carraway del año 2000. La pregunta central es cómo calcular el valor de vida de un cliente y cómo usar ese valor para decidir a quién seguir contactando y cuándo abandonar una relación. El trabajo incluye la reproducción del paper, una implementación propia y una extensión con simulación y análisis de sensibilidad.
+> Buenas tardes. Presentamos *Relaciones cliente–empresa como cadenas de Markov*, basado en el paper de Pfeifer y Carraway del año 2000. Veremos cómo calcular el valor de vida de un cliente y cómo usar ese valor para decidir a quién contactar y cuándo abandonar una relación.
 
-## Diapositiva 2 — Problema
+## Diapositiva 2 — Problema · 0:15–0:50
 
-**Integrante 1:**
+> Una empresa de catálogo contacta a sus clientes cada periodo. Cada envío cuesta, pero solo una fracción responde comprando. El valor de un cliente no es solo la compra de hoy: depende de la probabilidad de compras futuras, y esa probabilidad cambia con la **recencia** —el tiempo desde la última compra— y la **frecuencia** —las compras acumuladas—. La meta es calcular el LTV esperado y decidir cuándo una relación deja de ser rentable.
 
-> El problema es fácil de enunciar y difícil de resolver. Una empresa de catálogo contacta a sus clientes cada periodo; cada envío tiene un costo de marketing, pero solo una fracción de los clientes responde comprando. Además, el valor de un cliente no es solo la compra de este periodo: depende de la probabilidad de que vuelva a comprar en el futuro. Esa probabilidad cambia con dos variables: la **recencia**, que es el tiempo desde la última compra, y la **frecuencia**, que es el número de compras acumuladas. La meta es calcular el LTV esperado y decidir cuándo una relación deja de ser rentable.
+**Dirección:** señalar las tres tarjetas y detenerse en “el valor es futuro”.
 
-**Idea para enfatizar:** si solo miráramos la compra de este periodo, gastaríamos en clientes que ya no van a responder.
+## Diapositiva 3 — Modelo · 0:50–1:45
 
-## Diapositiva 3 — Modelo
+> Modelamos la relación como una cadena de Markov. El estado es el par (r, f): recencia y frecuencia. Hay 24 recencias, 5 frecuencias y un estado absorbente, “ex cliente”: en total, 121 estados. Con probabilidad p(r, f) el cliente compra y vuelve a recencia 1, aumentando su frecuencia; si no compra, avanza en recencia y, al llegar al máximo, se convierte en ex cliente. La propiedad de Markov permite resumir todo en la matriz de transición. El valor esperado se calcula como V = (I − γP)⁻¹R, con γ = 1/(1+d). La política óptima se obtiene con mejora de política.
 
-**Integrante 1:**
+**Dirección:** recorrer el diagrama de izquierda a derecha: compra, avance y estado absorbente.
 
-> Para modelar esa relación usamos una cadena de Markov. El estado de un cliente activo es el par (r, f): recencia y frecuencia. Hay 24 valores de recencia y 5 de frecuencia, más un estado absorbente que llamamos “ex cliente”; en total son 120 estados activos más uno absorbente, es decir, 121 estados.
->
-> La transición es sencilla: con probabilidad p(r, f) el cliente compra y vuelve a recencia 1, aumentando su frecuencia; con probabilidad 1 menos p avanza a la siguiente recencia y, si llega al máximo, se convierte en ex cliente. La propiedad de Markov es la clave: el futuro depende solo del estado actual, no de la historia completa. Eso permite resumir la relación en una matriz de transición y calcular el valor esperado con álgebra matricial:
->
-> V = (I − γP)⁻¹R, con γ = 1/(1+d).
->
-> La política óptima se encuentra con un proceso de decisión de Markov y el algoritmo de mejora de política.
+## Diapositiva 4 — Validación · 1:45–2:25
 
-## Diapositiva 4 — Validación
+> Antes de usar el modelo, lo comparamos con el paper. En Jane Doe, con T igual a 4 obtenemos 50.115 y con horizonte infinito 52.320. En el catálogo, la política actual da 69.580 frente a 69.470 del paper, y la óptima 74.596 frente a 74.523. El error máximo es de 12 centavos, un 0.16 %, por el redondeo de la tabla a tres decimales. La política óptima coincide con la reportada. Con esto ya sabemos calcular el valor; Samuel explica cómo decidir.
 
-**Integrante 1:**
-
-> Antes de usar el modelo, lo validamos contra el paper. A la izquierda está el ejemplo de Jane Doe: el valor presente converge rápidamente al horizonte infinito; con T igual a 4 se obtiene 50.115 y con horizonte infinito 52.320. A la derecha está la comparación del caso del catálogo: la política actual con M igual a 2 dólares produce 69.580 en nuestra implementación, frente a 69.470 en el paper; la política óptima produce 74.596 frente a 74.523. El error absoluto máximo es de 12 centavos y el error relativo máximo es 0.16 %, atribuible al redondeo de la tabla de probabilidades a tres decimales. La política óptima coincide con la reportada.
->
-> Con esto cerramos la primera parte: ya sabemos calcular el valor de un cliente. Ahora le paso a mi compañero para ver cómo se decide la política de contacto.
+**Transición:** “ya sabemos calcular el valor; ahora veamos qué hacer con él”.
 
 ---
 
 # Parte 2 · Política óptima y costo
 
-## Diapositiva 5 — Política óptima
+**Samuel Gerard Alape Hastamorir — 2:15**
 
-**Integrante 2:**
+## Diapositiva 5 — Política óptima · 2:25–3:20
 
-> Gracias. Ya tenemos el valor; la pregunta es qué hacer con él. La política actual de la empresa es contactar a todos los clientes activos hasta recencia 24. La política óptima que encontramos es (9, 12, 15, 16, 17): dejar de contactar después de la recencia 9 a los clientes de frecuencia 1, después de la 12 a los de frecuencia 2, y así hasta la frecuencia 5, que se contacta hasta la recencia 17.
->
-> El mapa de valor muestra por qué: los estados de baja frecuencia y alta recencia tienen valor negativo; contactarlos destruye valor. En cambio, los clientes frecuentes justifican más intentos. Con M igual a 2 dólares, el LTV pasa de 69.58 a 74.60 dólares: una ganancia de 5.02 dólares por cliente, es decir, 7.2 %. La lectura gerencial es directa: más paciencia con los clientes frecuentes y corte temprano con los de baja frecuencia.
+> Gracias. La política actual contacta a todos hasta recencia 24. La política óptima es (9, 12, 15, 16, 17): dejar de contactar después de la recencia 9 a los clientes de frecuencia 1, después de la 12 a los de frecuencia 2, y hasta la 17 a los de frecuencia 5. El mapa de valor muestra por qué: baja frecuencia con alta recencia tiene valor negativo; contactar allí destruye valor. Con M igual a 2 dólares, el LTV pasa de 69.58 a 74.60: una ganancia de 5.02 dólares por cliente, el 7.2 %. La lectura es clara: más paciencia con los frecuentes, corte temprano con los de baja frecuencia.
 
-## Diapositiva 6 — Cómo se encuentra la política óptima
+## Diapositiva 6 — Cómo se encuentra · 3:20–4:05
 
-**Integrante 2:**
+> La encontramos con mejora de política. Evaluamos la política, comparamos en cada estado el valor de contactar contra el de abandonar, y actualizamos. La secuencia es (24,24,24,24,24) → (3,6,9,12,14) → (8,12,15,16,17) → (9,12,15,16,17), y el LTV sube de 69.58 a 71.52, luego a 74.59 y finalmente a 74.60. Converge en tres mejoras. El gráfico de la derecha muestra cómo se ajustan los cortes.
 
-> ¿Cómo encontramos esa política? Con mejora de política. Empezamos con la política actual, evaluamos el LTV de todos los estados y, en cada estado, comparamos el valor de contactar contra el valor de abandonar. Si el valor de contactar supera el de abandonar, contactamos; si no, cortamos. Con esa política mejorada volvemos a evaluar y repetimos.
->
-> En el caso de M igual a 2, la secuencia es (24,24,24,24,24) → (3,6,9,12,14) → (8,12,15,16,17) → (9,12,15,16,17). El LTV sube de 69.58 a 71.52, luego a 74.59 y finalmente a 74.60. Converge en tres mejoras. El gráfico de la derecha muestra cómo se van ajustando los cortes de cada frecuencia.
+## Diapositiva 7 — Costo · 4:05–4:40
 
-## Diapositiva 7 — Costo de marketing
+> El costo cambia la decisión. Con M igual a 1 dólar, la ganancia de optimizar es casi nula. Con M igual a 4, la política actual rinde 29.97 y la óptima 63.61: más del doble, un 112 %. La política óptima corta en (2,3,4,5,6). El costo no solo baja el LTV: cambia a quién vale la pena contactar. Carlos muestra ahora la mirada individual.
 
-**Integrante 2:**
-
-> La política óptima depende mucho del costo. Cuando el contacto es barato, la política actual ya es casi óptima; con M igual a 1 dólar la ganancia de optimizar es de apenas 5 milésimas. Pero cuando el costo sube, la política actual se vuelve muy costosa. Con M igual a 4 dólares, la política actual rinde 29.97 dólares por cliente, menos que la compra inicial, y la política óptima rinde 63.61: más del doble, una mejora del 112 %. La política óptima corta en (2,3,4,5,6), es decir, se vuelve mucho más agresiva.
->
-> El mensaje es que el costo de contacto no solo reduce el LTV; cambia radicalmente a quién vale la pena contactar. Con esto le paso a mi compañera para ver qué pasa cuando miramos clientes individuales y no solo promedios.
+**Transición:** “el promedio no cuenta toda la historia”.
 
 ---
 
 # Parte 3 · Simulación, sensibilidad y conclusiones
 
-## Diapositiva 8 — Distribución individual
+**Carlos Ernesto Araújo Romero — 2:20**
 
-**Integrante 3:**
+## Diapositiva 8 — Distribución · 4:40–5:25
 
-> Gracias. Hasta ahora hemos hablado de promedios, pero el promedio no cuenta toda la historia. Simulamos 20 000 clientes bajo la política óptima. El LTV medio es 74.88 dólares, consistente con el valor analítico de 74.60; la diferencia es error de simulación, con un z de 0.75. Sin embargo, la mediana es 44.20 dólares y el percentil 95 es 189.90. La distribución tiene una masa muy grande en el mínimo: el 63.6 % de los clientes no realiza ninguna compra futura y se queda en 44.20 dólares. El mínimo analítico es 44.196 y coincide con la mediana y el percentil 5 precisamente porque más de la mitad de los clientes se queda allí.
->
-> Esto explica por qué el promedio puede ser engañoso: unos pocos clientes de alta frecuencia explican una parte desproporcionada del valor, y una mayoría no vuelve a comprar.
+> Gracias. Hasta aquí hemos hablado de promedios, pero el promedio no cuenta toda la historia. Simulamos 20 000 clientes bajo la política óptima. El LTV medio es 74.88, consistente con el valor analítico de 74.60; la diferencia es error de simulación, con un z de 0.75. Pero la mediana es 44.20 y el percentil 95 es 189.90. El 63.6 % de los clientes no realiza ninguna compra futura y se queda en 44.20. El mínimo analítico es 44.196 y coincide con la mediana y el percentil 5 porque más de la mitad de los clientes está allí. Unos pocos clientes frecuentes explican gran parte del valor.
 
-## Diapositiva 9 — Dinámica de la cohorte
+**Dirección:** señalar el pico de 44.20 y la cola derecha.
 
-**Integrante 3:**
+## Diapositiva 9 — Cohorte · 5:25–5:55
 
-> La siguiente gráfica muestra la dinámica de la cohorte. A la izquierda, la probabilidad de seguir activo; a la derecha, las compras esperadas por periodo. La política óptima mantiene activos a menos clientes y durante menos tiempo: la supervivencia cae a 0.364 en el periodo 9, justo cuando se corta a los clientes de frecuencia 1 que nunca compraron. Aun así, el LTV sube, porque se eliminan los contactos con valor esperado negativo. Es mejor tener menos relaciones activas pero más rentables.
+> La cohorte muestra la dinámica. La política óptima mantiene activos a menos clientes: la supervivencia cae a 0.364 en el periodo 9, cuando se corta a los de frecuencia 1 que no compraron. Aun así, el LTV sube, porque se eliminan los contactos con valor esperado negativo.
 
-## Diapositiva 10 — Sensibilidad
+## Diapositiva 10 — Sensibilidad · 5:55–6:25
 
-**Integrante 3:**
+> Dos palancas. La primera es costo y descuento: el LTV óptimo va de 62.50 a 110.15. La segunda es la recompra: un aumento del 10 % eleva el LTV óptimo 6.8 %, y una reducción del 10 % lo baja 5.5 %. Retener es una palanca de valor de primer orden.
 
-> También analizamos dos palancas. La primera es el costo y la tasa de descuento: en la malla evaluada, el LTV óptimo va de 62.50 a 110.15 dólares. A mayor costo o mayor descuento, el LTV cae y la política se vuelve más agresiva. La segunda es la probabilidad de recompra: un aumento de 10 % en las probabilidades eleva el LTV óptimo 6.8 %, y una reducción de 10 % lo baja 5.5 %. La retención es una palanca de valor de primer orden.
+## Diapositiva 11 — Conclusiones · 6:25–6:55
 
-## Diapositiva 11 — Conclusiones
+> Tres ideas. Primera: optimizar vale. Con M igual a 4, la política actual rinde 29.97 y la óptima 63.61, más del doble. Segunda: retener rinde; un 10 % más de recompra eleva el LTV 6.8 %. Tercera: hay límites; el modelo supone probabilidades estacionarias, ausencia de competencia, neutralidad al riesgo y decisión binaria. La cadena de Markov convierte una decisión difusa en un problema de valor esperado que se puede calcular, comparar y optimizar.
 
-**Integrante 3:**
-
-> Para cerrar, tres ideas. Primera: optimizar vale. Con M igual a 4 dólares, la política actual rinde 29.97 y la óptima 63.61, más del doble. Segunda: retener rinde. Un 10 % más de recompra eleva el LTV óptimo 6.8 %. Tercera: hay límites. El modelo supone probabilidades estacionarias, ausencia de competencia, neutralidad al riesgo y una decisión binaria de contacto. La tabla de probabilidades está agregada y redondeada.
->
-> La idea central es que la cadena de Markov convierte una decisión difusa —¿a quién contactar?— en un problema de valor esperado que se puede calcular, comparar y optimizar.
-
-## Diapositiva 12 — Gracias
-
-**Integrante 3:**
+## Diapositiva 12 — Gracias · 6:55–7:00
 
 > Muchas gracias. Quedamos atentos a sus preguntas.
 
 ---
 
 # Preguntas posibles del profesor
+
+> Estas preguntas no están incluidas en los 7 minutos; son material de preparación.
 
 ## Preguntas teóricas
 
