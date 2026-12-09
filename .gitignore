@@ -37,3 +37,7 @@ Thumbs.db
 *.tmp
 *.log
 ~$*
+.Rhistory
+.RData
+presentation/.quarto/
+presentation/*.knit.md

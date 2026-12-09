@@ -87,6 +87,14 @@ El mínimo analítico es **\$44.196** y coincide con la mediana y el percentil 5
 │       └── README.md
 ├── docs/
 │   └── algoritmo.md                      # Explicación lista para el informe
+├── presentation/
+│   ├── presentacion.qmd                  # Fuente Quarto/reveal.js
+│   ├── presentacion.html                 # Presentación autocontenida
+│   ├── presentacion.pdf                  # Versión PDF (12 diapositivas)
+│   ├── styles.css
+│   ├── R/                                # Figuras con ggplot2
+│   ├── figures/
+│   └── Guión.md                          # Guión y preguntas
 ├── results/
 │   ├── figures/                          # PNG, PDF y HTML interactivo
 │   ├── tables/                           # Tablas CSV
@@ -150,7 +158,24 @@ make test
 # o: .venv/bin/python -m pytest
 ```
 
-## 7. Resultados generados
+## 7. Presentación
+
+La presentación está en [`presentation/`](presentation/) y se construye con **R, ggplot2 y Quarto/reveal.js**. Son 12 diapositivas con las mismas ideas del paper, pero apoyadas en gráficas:
+
+- [`presentacion.html`](presentation/presentacion.html): presentación autocontenida para abrir en el navegador.
+- [`presentacion.pdf`](presentation/presentacion.pdf): versión PDF de 12 diapositivas.
+- [`presentacion.qmd`](presentation/presentacion.qmd): fuente editable.
+- El **guión de exposición** está en la carpeta [`presentation/`](presentation/), dividido en 3 partes, con diálogos y posibles preguntas del profesor.
+
+Para regenerarla:
+
+```bash
+make presentation
+```
+
+Requiere R con `ggplot2`, `dplyr`, `tidyr`, `readr`, `scales`, `patchwork` y `knitr`, además de Quarto y Chrome/Chromium para el PDF. El detalle está en [`presentation/README.md`](presentation/README.md).
+
+## 8. Resultados generados
 
 - `results/tables/t01_jane_doe_horizontes.csv`: valor de Jane Doe para horizontes 0–10 y horizonte infinito.
 - `results/tables/t02_validacion_paper.csv`: comparación detallada paper vs. implementación.
@@ -168,7 +193,7 @@ make test
 
 El índice completo, con pies de figura e interpretación, está en [`results/README.md`](results/README.md). La explicación del algoritmo para pegar en el informe está en [`docs/algoritmo.md`](docs/algoritmo.md).
 
-## 8. Metodología en breve
+## 9. Metodología en breve
 
 1. **Estado**: $(r,f)$ para clientes activos; estado absorbente “ex cliente”. Para el catálogo, 121 estados.
 2. **Transición**: con probabilidad $p_{r,f}$ el cliente compra y pasa a $(1,\min(f+1,5))$; con $1-p_{r,f}$ avanza en recencia o se convierte en ex cliente.
@@ -178,11 +203,11 @@ El índice completo, con pies de figura e interpretación, está en [`results/RE
 6. **Validación**: comparación con los valores publicados y pruebas automatizadas.
 7. **Simulación**: Monte Carlo de 20 000 clientes para la distribución individual, la supervivencia y las compras por periodo.
 
-## 9. Limitaciones y trabajo futuro
+## 10. Limitaciones y trabajo futuro
 
 El modelo asume probabilidades estacionarias, ausencia de competencia, neutralidad al riesgo y una decisión binaria de contacto. La tabla de probabilidades está agregada y redondeada. Como extensiones: estimar $p_{r,f}$ con datos transaccionales propios, ampliar el estado a RFM completo, permitir varias acciones o canales, incorporar restricciones presupuestales y usar aprendizaje por refuerzo para adaptar la política con datos en línea. El detalle está en la sección 8 de [`docs/algoritmo.md`](docs/algoritmo.md).
 
-## 10. Referencia
+## 11. Referencia
 
 Pfeifer, P. E., & Carraway, R. L. (2000). *Modeling Customer Relationships as Markov Chains*. Journal of Interactive Marketing, 14(2), 43–55.
 

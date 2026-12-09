@@ -21,3 +21,10 @@ experiments:
 
 simulate:
 	$(PYTHON) scripts/run_simulation.py
+
+.PHONY: presentation
+
+presentation:
+	cd presentation && Rscript R/make_figures.R
+	cd presentation && quarto render presentacion.qmd
+	cd presentation && CHROME_BIN=$${CHROME_BIN:-google-chrome} ./export_pdf.sh
