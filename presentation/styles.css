@@ -1,0 +1,314 @@
+/* ============================================================
+   Presentación: relaciones cliente–empresa como cadenas de Markov
+   ============================================================ */
+
+:root {
+  --mcm-navy: #12344D;
+  --mcm-teal: #0F7C7B;
+  --mcm-amber: #E0A526;
+  --mcm-coral: #D1495B;
+  --mcm-green: #5C8D4E;
+  --mcm-ink: #1F2937;
+  --mcm-muted: #6B7280;
+  --mcm-line: #E5E7EB;
+  --mcm-bg: #FBFCFD;
+  --mcm-soft: #F1F5F7;
+}
+
+.reveal *,
+.reveal *::before,
+.reveal *::after {
+  box-sizing: border-box;
+}
+
+.reveal {
+  font-family: "Lato", "DejaVu Sans", sans-serif;
+  color: var(--mcm-ink);
+  background: var(--mcm-bg);
+}
+
+.reveal .slides {
+  text-align: left;
+}
+
+.reveal .slides section {
+  padding: 0 0.15em;
+}
+
+.reveal h1,
+.reveal h2,
+.reveal h3 {
+  color: var(--mcm-navy);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+
+.reveal h2 {
+  font-size: 1.55em;
+  line-height: 1.08;
+  margin: 0 0 0.45em 0;
+  padding-bottom: 0.18em;
+  border-bottom: 2px solid var(--mcm-teal);
+}
+
+.reveal h3 {
+  font-size: 0.95em;
+  margin: 0 0 0.2em 0;
+}
+
+.reveal p,
+.reveal li {
+  font-size: 0.78em;
+  line-height: 1.38;
+}
+
+.reveal strong {
+  color: var(--mcm-navy);
+}
+
+.reveal a {
+  color: var(--mcm-teal);
+}
+
+/* Portada ---------------------------------------------------- */
+.reveal .slides section#title-slide {
+  text-align: left;
+}
+
+#title-slide .title {
+  color: #FFFFFF;
+  font-size: 2.45em;
+  line-height: 1.02;
+  max-width: 11.5em;
+  margin-bottom: 0.2em;
+}
+
+#title-slide .subtitle {
+  color: #D6E4EA;
+  font-size: 1.05em;
+  font-weight: 400;
+  max-width: 22em;
+  line-height: 1.3;
+}
+
+#title-slide .author,
+#title-slide .date {
+  color: #AFC4CF;
+  font-size: 0.78em;
+  margin-top: 0.3em;
+}
+
+#title-slide .quarto-title-authors {
+  margin-top: 1.1em;
+}
+
+/* Etiquetas y tarjetas -------------------------------------- */
+.reveal h2::before {
+  display: block;
+  color: var(--mcm-teal);
+  font-size: 0.27em;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 0.55em;
+}
+
+.reveal section.slide-problema h2::before { content: "01 · PROBLEMA"; }
+.reveal section.slide-modelo h2::before { content: "02 · MODELO"; }
+.reveal section.slide-validacion h2::before { content: "03 · VALIDACIÓN"; }
+.reveal section.slide-politica h2::before { content: "04 · POLÍTICA ÓPTIMA"; }
+.reveal section.slide-optimizacion h2::before { content: "05 · OPTIMIZACIÓN"; }
+.reveal section.slide-costo h2::before { content: "06 · COSTO DE MARKETING"; }
+.reveal section.slide-simulacion h2::before { content: "07 · SIMULACIÓN"; }
+.reveal section.slide-cohorte h2::before { content: "07 · SIMULACIÓN"; }
+.reveal section.slide-sensibilidad h2::before { content: "08 · SENSIBILIDAD"; }
+.reveal section.slide-conclusiones h2::before { content: "09 · CONCLUSIONES"; }
+.reveal section.slide-gracias h2::before { content: "GRACIAS"; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.65em;
+  margin-top: 0.45em;
+}
+
+.card {
+  background: #FFFFFF;
+  border: 1px solid var(--mcm-line);
+  border-left: 5px solid var(--mcm-teal);
+  border-radius: 12px;
+  padding: 0.65em 0.75em 0.7em 0.75em;
+  box-shadow: 0 4px 14px rgba(18, 52, 77, 0.06);
+}
+
+.card p {
+  color: var(--mcm-muted);
+  margin: 0;
+  font-size: 0.7em;
+}
+
+.card h3,
+.card-title {
+  color: var(--mcm-navy);
+  font-size: 0.95em;
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 0 0 0.2em 0;
+}
+
+.card.amber { border-left-color: var(--mcm-amber); }
+.card.coral { border-left-color: var(--mcm-coral); }
+.card.green { border-left-color: var(--mcm-green); }
+
+.callout {
+  background: #E8F3F2;
+  border-left: 5px solid var(--mcm-teal);
+  border-radius: 10px;
+  padding: 0.55em 0.8em;
+  margin-top: 0.7em;
+  color: var(--mcm-navy);
+  font-size: 0.78em;
+}
+
+.callout p { margin: 0; font-size: 1em; }
+
+.note {
+  color: var(--mcm-muted);
+  font-size: 0.62em;
+  line-height: 1.35;
+}
+
+.small { font-size: 0.68em; }
+.tiny { font-size: 0.56em; }
+.muted { color: var(--mcm-muted); }
+.teal { color: var(--mcm-teal); }
+.coral { color: var(--mcm-coral); }
+.amber { color: var(--mcm-amber); }
+
+.badge {
+  display: inline-block;
+  background: #E8F3F2;
+  color: var(--mcm-teal);
+  border-radius: 999px;
+  padding: 0.12em 0.6em;
+  font-size: 0.62em;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+/* Estadísticas ---------------------------------------------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.55em;
+  margin-top: 0.35em;
+}
+
+.stat {
+  background: #FFFFFF;
+  border: 1px solid var(--mcm-line);
+  border-top: 5px solid var(--mcm-teal);
+  border-radius: 12px;
+  padding: 0.55em 0.6em 0.6em 0.6em;
+  box-shadow: 0 4px 14px rgba(18, 52, 77, 0.06);
+}
+
+.stat.amber { border-top-color: var(--mcm-amber); }
+.stat.coral { border-top-color: var(--mcm-coral); }
+.stat.green { border-top-color: var(--mcm-green); }
+
+.stat .num {
+  color: var(--mcm-navy);
+  font-size: 1.4em;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.stat .lab {
+  color: var(--mcm-muted);
+  font-size: 0.6em;
+  line-height: 1.25;
+  margin-top: 0.35em;
+}
+
+/* Tablas ----------------------------------------------------- */
+.reveal table {
+  font-size: 0.66em;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.reveal table th {
+  background: #E8F1F5;
+  color: var(--mcm-navy);
+  font-weight: 800;
+  border-bottom: 2px solid var(--mcm-teal);
+  padding: 0.28em 0.45em;
+}
+
+.reveal table td {
+  border-bottom: 1px solid var(--mcm-line);
+  padding: 0.28em 0.45em;
+}
+
+.reveal table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Figuras ---------------------------------------------------- */
+.reveal figure {
+  margin: 0.15em 0 0 0;
+}
+
+.reveal figure img {
+  border-radius: 8px;
+  box-shadow: 0 3px 14px rgba(18, 52, 77, 0.08);
+}
+
+.reveal figcaption {
+  color: var(--mcm-muted);
+  font-size: 0.56em;
+  margin-top: 0.3em;
+  line-height: 1.3;
+}
+
+/* Columnas --------------------------------------------------- */
+.reveal .columns {
+  gap: 0.8em;
+}
+
+.reveal .column {
+  padding: 0;
+}
+
+/* Navegación ------------------------------------------------- */
+.reveal .progress {
+  color: var(--mcm-teal);
+  height: 4px;
+}
+
+.reveal .slide-number {
+  color: var(--mcm-muted);
+  font-size: 0.5em;
+  background: transparent;
+}
+
+.reveal .footer {
+  color: var(--mcm-muted);
+  font-size: 0.5em;
+}
+
+.reveal .controls {
+  color: var(--mcm-teal);
+}
+
+/* Ecuaciones ------------------------------------------------- */
+.reveal .MathJax {
+  font-size: 0.92em;
+}
+
+/* Notas del orador no visibles --------------------------------- */
+.reveal .notes {
+  font-size: 1em;
+}

@@ -1,0 +1,260 @@
+---
+title: "Relaciones cliente–empresa como cadenas de Markov"
+subtitle: "Valor de vida del cliente y política de contacto óptima, según Pfeifer y Carraway (2000)"
+author: "Carlos Araujo · Procesos Estocásticos"
+lang: es
+format:
+  revealjs:
+    theme: default
+    css: styles.css
+    slide-number: true
+    progress: true
+    transition: fade
+    background-transition: fade
+    incremental: false
+    width: 1280
+    height: 720
+    margin: 0.06
+    embed-resources: true
+    auto-stretch: false
+    footer: "Procesos Estocásticos · Cadenas de Markov y LTV"
+    title-slide-attributes:
+      data-background-color: "#12344D"
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
+```
+
+## ¿A quién seguir contactando? {.slide-problema}
+
+::: {.cards}
+::: {.card}
+<div class="card-title">Contactar cuesta</div>
+Cada envío de catálogo tiene un costo de marketing. La empresa no puede insistir indefinidamente.
+:::
+::: {.card .amber}
+<div class="card-title">Pocos compran</div>
+Solo una fracción de los clientes responde con una compra en cada periodo.
+:::
+::: {.card .coral}
+<div class="card-title">El valor es futuro</div>
+El LTV depende de la **recencia** (tiempo desde la última compra) y la **frecuencia** (compras acumuladas).
+:::
+:::
+
+<div class="callout">
+**Meta:** calcular el LTV esperado y decidir **cuándo abandonar** una relación que ya no es rentable.
+</div>
+
+::: {.notes}
+Pregunta inicial al público: si contactar cuesta y solo algunos compran, ¿cómo decidir a quién seguir enviando catálogos? La respuesta no es solo la compra de este periodo: importa la probabilidad de compras futuras.
+:::
+
+---
+
+## Una cadena de 121 estados {.slide-modelo}
+
+::: {.columns}
+::: {.column width="56%"}
+![](figures/fig_transiciones.png){width=100%}
+:::
+::: {.column width="44%"}
+- **Estado** (r, f): recencia r = 1, …, 24 y frecuencia f = 1, …, 5, más el estado absorbente **ex cliente**.
+- **Transición:** con probabilidad p(r, f) el cliente compra y pasa a (1, min(f+1, 5)); si no compra, avanza a (r+1, f).
+- **Valor:** V = (I − γP)⁻¹R, con γ = 1/(1+d).
+- **Decisión:** contactar o abandonar en cada estado; la política óptima se obtiene por **mejora de política**.
+:::
+:::
+
+<div class="note">
+24 × 5 = 120 estados activos + 1 absorbente. La compra reinicia la recencia; el abandono convierte al cliente en ex cliente.
+</div>
+
+::: {.notes}
+La propiedad de Markov es la clave: el futuro depende solo del estado actual (r, f), no de la historia completa. Por eso podemos resumir la relación en 121 estados y usar álgebra matricial.
+:::
+
+---
+
+## La implementación reproduce el paper {.slide-validacion}
+
+::: {.columns}
+::: {.column width="55%"}
+![](figures/fig_jane_doe.png){width=100%}
+:::
+::: {.column width="45%"}
+| Caso | Paper | Calculado |
+|---|---:|---:|
+| Jane Doe, T = 4 | 50.115 | 50.115 |
+| Jane Doe, T = ∞ | 52.320 | 52.320 |
+| Catálogo M = 2, actual | 69.470 | 69.580 |
+| Catálogo M = 2, óptima | 74.523 | 74.596 |
+
+<div class="note" style="margin-top:.5em">
+Error absoluto máximo: **\$0.121**. Error relativo máximo: **0.16 %**, por el redondeo de la tabla a tres decimales.
+</div>
+:::
+:::
+
+::: {.notes}
+El ejemplo de Jane Doe reproduce los valores del paper con error menor a un milésimo. En el catálogo, la diferencia máxima es de 12 centavos y no cambia ninguna conclusión: la política óptima coincide.
+:::
+
+---
+
+## Cortes (9, 12, 15, 16, 17) {.slide-politica}
+
+::: {.columns}
+::: {.column width="62%"}
+![](figures/fig_mapa_valor.png){width=100%}
+:::
+::: {.column width="38%"}
+<div class="stats">
+<div class="stat"><div class="num">\$69.58</div><div class="lab">LTV con la política actual (24,24,24,24,24)</div></div>
+<div class="stat green"><div class="num">\$74.60</div><div class="lab">LTV con la política óptima</div></div>
+<div class="stat amber"><div class="num">+7.2 %</div><div class="lab">Ganancia por cliente con M = \$2</div></div>
+<div class="stat coral"><div class="num">\$5.02</div><div class="lab">Valor adicional por cliente</div></div>
+</div>
+:::
+:::
+
+<div class="callout">
+Más paciencia con los clientes frecuentes; corte temprano con los de baja frecuencia.
+</div>
+
+::: {.notes}
+La política óptima no contacta hasta recencia 24: corta en 9 para frecuencia 1, 12 para frecuencia 2, 15 para frecuencia 3, 16 para frecuencia 4 y 17 para frecuencia 5. Los clientes frecuentes justifican más intentos.
+:::
+
+---
+
+## Cómo se encuentra la política óptima {.slide-optimizacion}
+
+![](figures/fig_iteracion.png){width=85%}
+
+<div class="small muted" style="margin-top:.25em">
+Se evalúa la política y se contacta en los estados donde el valor esperado supera el de abandonar.
+</div>
+
+::: {.notes}
+El algoritmo parte de la política actual, evalúa el LTV y mejora las decisiones estado por estado. La secuencia es (24,24,24,24,24) → (3,6,9,12,14) → (8,12,15,16,17) → (9,12,15,16,17). Converge en tres mejoras.
+:::
+
+---
+
+## Cuando contactar se vuelve caro {.slide-costo}
+
+![](figures/fig_costo.png){width=85%}
+
+<div class="callout">
+Con M = \$4: LTV actual **\$29.97** → óptimo **\$63.61** (**+112 %**).
+</div>
+
+::: {.notes}
+Con M = $1 la optimización casi no aporta. Con M = $4, la política actual destruye valor: gasta durante 24 periodos en clientes que casi no compran. La política óptima corta en (2,3,4,5,6) y recupera más del doble de valor.
+:::
+
+---
+
+## Detrás del promedio {.slide-simulacion}
+
+::: {.columns}
+::: {.column width="62%"}
+![](figures/fig_distribucion.png){width=100%}
+:::
+::: {.column width="38%"}
+<div class="stats">
+<div class="stat"><div class="num">\$74.88</div><div class="lab">Media de 20 000 clientes (analítico: \$74.60)</div></div>
+<div class="stat coral"><div class="num">\$44.20</div><div class="lab">Mediana y percentil 5</div></div>
+<div class="stat amber"><div class="num">\$189.90</div><div class="lab">Percentil 95</div></div>
+<div class="stat green"><div class="num">63.6 %</div><div class="lab">No realiza ninguna compra futura</div></div>
+</div>
+:::
+:::
+
+<div class="note">
+El mínimo analítico es \$44.196: como el 63.6 % se queda allí, la mediana y el P5 coinciden. El promedio esconde una enorme heterogeneidad.
+</div>
+
+::: {.notes}
+El promedio de $74.88 es correcto, pero no describe al cliente típico: la mediana es $44.20. Casi dos tercios no vuelven a comprar y una minoría de clientes frecuentes explica gran parte del valor. Esto justifica una política diferenciada por frecuencia.
+:::
+
+---
+
+## Menos clientes, más valor {.slide-cohorte}
+
+![](figures/fig_cohorte.png){width=85%}
+
+<div class="small muted" style="margin-top:.25em">
+La política óptima mantiene activos a menos clientes y durante menos tiempo: la supervivencia cae a 0.364 en el periodo 9. Aun así, el LTV sube porque se eliminan los contactos no rentables.
+</div>
+
+::: {.notes}
+La curva de supervivencia de la política óptima cae antes, pero no es malo: se deja de gastar en clientes con valor esperado negativo. La política actual mantiene la relación hasta recencia 24, incluso cuando el valor es negativo.
+:::
+
+---
+
+## Dos palancas de valor {.slide-sensibilidad}
+
+![](figures/fig_sensibilidad.png){width=85%}
+
+<div class="callout">
+LTV óptimo: **\$62.50 – \$110.15** · +10 % en recompra → **+6.8 %**.
+</div>
+
+::: {.notes}
+El costo y la tasa de descuento cambian el nivel del LTV y la agresividad de la política. La recompra es una palanca de primer orden: +10% en las probabilidades eleva el LTV óptimo 6.8%; -10% lo baja 5.5%.
+:::
+
+---
+
+## Qué se lleva la empresa {.slide-conclusiones}
+
+::: {.cards}
+::: {.card}
+<div class="card-title">Optimizar vale</div>
+Con M = \$4, la política actual rinde \$29.97 y la óptima \$63.61: más del doble.
+:::
+::: {.card .green}
+<div class="card-title">Retener rinde</div>
+Un +10 % en la probabilidad de recompra eleva el LTV óptimo 6.8 %.
+:::
+::: {.card .coral}
+<div class="card-title">Límites</div>
+Probabilidades estacionarias, sin competencia, neutralidad al riesgo y decisión binaria.
+:::
+:::
+
+<div class="callout">
+**Idea central:** la cadena de Markov convierte una decisión difusa —¿a quién contactar?— en un problema de valor esperado que se puede calcular, comparar y optimizar.
+</div>
+
+<div class="tiny muted" style="margin-top:.4em">
+Pfeifer, P. E., & Carraway, R. L. (2000). Modeling Customer Relationships as Markov Chains. <em>Journal of Interactive Marketing</em>, 14(2), 43–55.
+</div>
+
+::: {.notes}
+Cierre: el modelo no solo calcula el LTV; también dice qué hacer. La optimización importa cuando el costo es alto, y la retención tiene un efecto económico grande. Las limitaciones son claras: probabilidades fijas, sin competencia y decisión binaria.
+:::
+
+---
+
+## Preguntas {.slide-gracias}
+
+<div class="stats">
+<div class="stat"><div class="num">\$74.60</div><div class="lab">LTV óptimo con M = \$2</div></div>
+<div class="stat green"><div class="num">+7.2 %</div><div class="lab">Ganancia frente a la política actual</div></div>
+<div class="stat amber"><div class="num">63.6 %</div><div class="lab">Clientes sin compras futuras</div></div>
+<div class="stat coral"><div class="num">(9,12,15,16,17)</div><div class="lab">Política óptima por frecuencia</div></div>
+</div>
+
+<div class="callout" style="margin-top:1em">
+Gracias. ¿Preguntas?
+</div>
