@@ -1,7 +1,10 @@
 ---
 title: "Relaciones cliente–empresa como cadenas de Markov"
 subtitle: "Valor de vida del cliente y política de contacto óptima, según Pfeifer y Carraway (2000)"
-author: "Carlos Araujo · Procesos Estocásticos"
+author:
+  - name: "Carlos Ernesto Araújo Romero"
+  - name: "Alhim Zahir Velasquez Giraldo"
+  - name: "Samuel Gerard Alape Hastamorir"
 lang: es
 format:
   revealjs:

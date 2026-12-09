@@ -213,4 +213,4 @@ Pfeifer, P. E., & Carraway, R. L. (2000). *Modeling Customer Relationships as Ma
 
 ---
 
-**Autor:** Carlos Araujo · Procesos Estocásticos
+**Autores:** Carlos Ernesto Araújo Romero · Alhim Zahir Velasquez Giraldo · Samuel Gerard Alape Hastamorir · Procesos Estocásticos

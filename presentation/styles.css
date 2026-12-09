@@ -78,10 +78,10 @@
 
 #title-slide .title {
   color: #FFFFFF;
-  font-size: 2.45em;
-  line-height: 1.02;
+  font-size: 2.35em;
+  line-height: 1.10;
   max-width: 11.5em;
-  margin-bottom: 0.2em;
+  margin-bottom: 0.3em;
 }
 
 #title-slide .subtitle {
@@ -100,7 +100,17 @@
 }
 
 #title-slide .quarto-title-authors {
-  margin-top: 1.1em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22em;
+  margin-top: 0.9em;
+}
+
+#title-slide .quarto-title-author-name {
+  color: #D6E4EA;
+  font-size: 0.74em;
+  font-weight: 500;
+  line-height: 1.25;
 }
 
 /* Etiquetas y tarjetas -------------------------------------- */

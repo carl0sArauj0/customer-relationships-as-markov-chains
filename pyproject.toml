@@ -8,7 +8,11 @@ version = "0.1.0"
 description = "Cadenas de Markov y procesos de decisión de Markov para el valor de vida del cliente"
 readme = "README.md"
 requires-python = ">=3.11"
-authors = [{ name = "Carlos Araujo" }]
+authors = [
+    { name = "Carlos Ernesto Araújo Romero" },
+    { name = "Alhim Zahir Velasquez Giraldo" },
+    { name = "Samuel Gerard Alape Hastamorir" },
+]
 keywords = ["markov chains", "customer lifetime value", "markov decision process", "marketing"]
 dependencies = [
     "numpy>=2.0",

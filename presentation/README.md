@@ -1,5 +1,7 @@
 # Presentación en R y Quarto
 
+**Autores:** Carlos Ernesto Araújo Romero · Alhim Zahir Velasquez Giraldo · Samuel Gerard Alape Hastamorir
+
 Presentación de 12 diapositivas construida con **R + Quarto/reveal.js**. Las figuras se generan con **ggplot2** a partir de los resultados del proyecto; el guión de exposición está en [`Guión.md`](Guión.md).
 
 ## Archivos
