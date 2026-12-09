@@ -179,7 +179,7 @@ p_iter_ltv <- ggplot(trace, aes(iteracion, ltv, colour = factor(costo_marketing)
     labels = c("M = $1", "M = $2")
   ) +
   scale_y_continuous(labels = dollar_format(prefix = "$", accuracy = 1)) +
-  scale_x_continuous(breaks = 0:3) +
+  scale_x_continuous(breaks = 0:3, limits = c(0, 3.6)) +
   labs(
     title = "Mejora iterativa del valor",
     subtitle = "Cada punto evalúa una política de cortes",
